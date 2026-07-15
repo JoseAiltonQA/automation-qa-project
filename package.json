@@ -1,6 +1,6 @@
 {
   "name": "automation-qa-f1rst",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Projeto de automação de testes - Cypress + Cucumber (BDD) - Web e API",
   "author": "Jose Junior",
   "license": "MIT",
@@ -11,18 +11,29 @@
     "test:smoke": "cypress run --env TAGS='@smoke'",
     "test:regression": "cypress run --env TAGS='@regression'",
     "test:critical": "cypress run --env TAGS='@critical'",
+    "test:a11y": "cypress run --spec 'cypress/e2e/features/web/accessibility.feature'",
     "test:open": "cypress open",
     "test:headed": "cypress run --headed",
     "lint": "eslint cypress/**/*.js",
-    "report:generate": "node cypress/support/reporters/generate-report.js"
+    "lint:fix": "eslint cypress/**/*.js --fix",
+    "report:generate": "node cypress/support/reporters/generate-report.js",
+    "clean:reports": "rimraf cypress/reports",
+    "docker:test": "docker-compose run test-all",
+    "docker:web": "docker-compose run test-web",
+    "docker:api": "docker-compose run test-api",
+    "docker:smoke": "docker-compose run test-smoke",
+    "docker:build": "docker-compose build"
   },
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^20.1.2",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.3",
+    "axe-core": "^4.10.0",
     "cypress": "^13.15.0",
-    "cypress-mochawesome-reporter": "^3.8.2",
+    "cypress-axe": "^1.5.0",
     "eslint": "^8.57.0",
-    "multiple-cucumber-html-reporter": "^3.7.0"
+    "eslint-plugin-cypress": "^3.6.0",
+    "multiple-cucumber-html-reporter": "^3.7.0",
+    "rimraf": "^6.0.1"
   },
   "cypress-cucumber-preprocessor": {
     "stepDefinitions": [

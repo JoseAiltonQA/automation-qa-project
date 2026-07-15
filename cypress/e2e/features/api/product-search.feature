@@ -39,9 +39,9 @@ Funcionalidade: API de busca de produtos - Advantage Online Shopping
   Cenário: Validar tipos de dados dos campos do produto
     Quando envio uma requisição GET para a API de busca com o termo "Laptop"
     Então o status code da resposta é 200
-    E o campo "productId" é do tipo "number"
-    E o campo "productName" é do tipo "string"
-    E o campo "price" é do tipo "number"
+    E o campo do produto "productId" é do tipo "number"
+    E o campo do produto "productName" é do tipo "string"
+    E o campo do produto "price" é do tipo "number"
 
   @regression
   Cenário: Busca por termo inexistente retorna lista vazia

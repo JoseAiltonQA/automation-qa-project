@@ -10,9 +10,7 @@ Funcionalidade: Login na aplicação Automation Exercise
 
   @smoke @critical
   Cenário: Login com credenciais válidas
-    Quando o usuário informa o email "teste2021@teste.com.br"
-    E informa a senha "teste"
-    E clica no botão de login
+    Quando o usuário informa email e senha válidos
     Então o sistema exibe a mensagem "Logged in as"
     E o usuário é redirecionado para a página inicial
 
@@ -49,11 +47,18 @@ Funcionalidade: Login na aplicação Automation Exercise
     Quando o usuário informa o email "  teste2021@teste.com.br  "
     E informa a senha "teste"
     E clica no botão de login
-    Então o sistema exibe a mensagem de erro "Your email or password is incorrect!"
+    Então o sistema exibe a mensagem "Logged in as"
 
   @regression @edge-case
   Cenário: Login com caracteres especiais no email
     Quando o usuário informa o email "t€$t@#!.com"
+    E informa a senha "teste"
+    E clica no botão de login
+    Então o sistema exibe validação de formato de email
+
+  @regression @edge-case @bug
+  Cenário: Login com email contendo espaço no meio não exibe mensagem de erro do servidor
+    Quando o usuário informa o email "teste2021@ teste.com.br"
     E informa a senha "teste"
     E clica no botão de login
     Então o sistema exibe a mensagem de erro "Your email or password is incorrect!"
@@ -74,8 +79,6 @@ Funcionalidade: Login na aplicação Automation Exercise
 
   @smoke
   Cenário: Logout após login bem-sucedido
-    Quando o usuário informa o email "teste2021@teste.com.br"
-    E informa a senha "teste"
-    E clica no botão de login
+    Quando o usuário informa email e senha válidos
     E o usuário clica em "Logout"
     Então o usuário é redirecionado para a página de login

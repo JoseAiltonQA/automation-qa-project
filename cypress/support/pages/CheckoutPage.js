@@ -59,11 +59,11 @@ class CheckoutPage {
 
   // Seletores - Totais
   get cartTotalPrice() {
-    return cy.get('.cart_total_price');
+    return cy.get('.cart_total p');
   }
 
   get totalAmount() {
-    return cy.get('#order_total .cart_total_price p').last();
+    return cy.get('.cart_total p').last();
   }
 
   // Ações
@@ -103,7 +103,7 @@ class CheckoutPage {
   }
 
   assertProductCount(count) {
-    cy.get('#cart_info tbody tr').should('have.length', count);
+    cy.get('#cart_info tbody tr[id^="product"]').should('have.length', count);
     return this;
   }
 

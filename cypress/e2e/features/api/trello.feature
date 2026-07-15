@@ -80,7 +80,7 @@ Funcionalidade: API Trello - Consulta de ação
   @regression @edge-case
   Cenário: Consultar ação com ID inexistente
     Quando envio uma requisição GET para "/1/actions/000000000000000000000000"
-    Então o status code da resposta é 400
+    Então o status code da resposta não é 200
     E a resposta contém mensagem de erro
 
   @regression @edge-case

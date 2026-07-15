@@ -43,6 +43,7 @@ Funcionalidade: Carrinho de compras
   Cenário: Remover produto do carrinho
     Dado que o usuário acessa a página de produtos
     E o usuário adiciona o produto "Blue Top" ao carrinho
+    E clica em "Continue Shopping"
     E acessa o carrinho de compras
     Quando o usuário remove o produto "Blue Top" do carrinho
     Então o carrinho está vazio

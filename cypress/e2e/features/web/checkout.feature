@@ -6,7 +6,7 @@ Funcionalidade: Validação do checkout
   Para validar que os dados estão corretos antes de confirmar a compra
 
   Contexto:
-    Dado que o usuário está logado com email "teste2021@teste.com.br" e senha "teste"
+    Dado que o usuário está logado com credenciais válidas
     E o usuário adiciona o produto "Blue Top" ao carrinho
     E acessa o carrinho de compras
 
@@ -69,7 +69,7 @@ Funcionalidade: Validação do checkout
     Quando o usuário clica em "Proceed To Checkout"
     Então o sistema solicita login ou registro
 
-  @regression @edge-case
+  @regression @edge-case @bug
   Cenário: Validar checkout com carrinho vazio
     Dado que o carrinho está vazio
     Quando o usuário tenta acessar a tela de checkout

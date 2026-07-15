@@ -39,8 +39,7 @@ automation-qa-project/
 │   │   │   ├── TrelloService.js
 │   │   │   └── ProductSearchService.js
 │   │   ├── reporters/
-│   │   │   ├── generate-report.js
-│   │   │   └── allure-config.js
+│   │   │   └── generate-report.js
 │   │   ├── commands.js            # Custom Commands
 │   │   ├── hooks.js               # Before / After hooks
 │   │   └── e2e.js                 # Support file principal
@@ -76,7 +75,7 @@ automation-qa-project/
 | Page Objects | Classes ES6 com herança (BasePage) | OCP, DRY |
 | Service Objects | Classes com herança (BaseService) | SRP, LSP |
 | Dados sensíveis | `cypress.env.json` (gitignored) | Security by design |
-| Relatórios | Allure + Cucumber HTML Reporter | Rastreabilidade |
+| Relatórios | Cucumber HTML Reporter | Rastreabilidade |
 | Acessibilidade | cypress-axe (WCAG 2.1) | Qualidade não-funcional |
 | CI/CD | GitHub Actions (paralelo) | Shift-left testing |
 | Container | Docker (cypress/included) | Reprodutibilidade |
@@ -90,7 +89,6 @@ automation-qa-project/
 - **npm** >= 9.x
 - **Git**
 - **Docker** (opcional, para execução em container)
-- **Allure CLI** (opcional, para visualizar relatórios Allure)
 
 ---
 
@@ -159,16 +157,9 @@ npm run report:generate
 # Abre: cypress/reports/html/index.html
 ```
 
-### Allure Report
-```bash
-npm run report:allure
-# Abre: http://localhost:port (servidor temporário)
-```
-
 ### Evidências automáticas
 - **Screenshots**: Capturados em caso de falha
 - **Vídeos**: Gravados em modo headless
-- **Allure results**: Histórico, trends, categorias de falha
 
 ---
 
@@ -193,14 +184,14 @@ npm run report:allure
 
 | Feature | Cenários | Tipo |
 |---------|----------|------|
-| Login | 10 | Web E2E |
+| Login | 11 | Web E2E |
 | Busca | 14 | Web E2E |
 | Carrinho | 10 | Web E2E |
 | Checkout | 11 | Web E2E |
 | Acessibilidade | 4 | Web a11y |
 | API Trello | 13 | API Integration |
-| API Product Search | 14 | API Integration |
-| **Total** | **76** | |
+| API Product Search | 15 | API Integration |
+| **Total** | **78** | |
 
 ### Manuais (docs/scenarios/)
 
@@ -257,7 +248,9 @@ BasePage (abstract)              BaseService (abstract)
 
 ## Documentação Adicional
 
+- [Decisões Técnicas](docs/DECISOES-TECNICAS.md) - Raciocínio por trás de cada escolha
 - [Estratégia de Testes](docs/estrategia-testes.md) - Visão completa de governança de qualidade
+- [Bugs Encontrados](docs/bugs-encontrados.md) - Defeitos documentados com referência aos requisitos
 - [Cenários Manuais](docs/scenarios/README.md) - Cenários Gherkin para execução manual
 - [Requisitos Originais](docs/requisitos/) - Documentos do desafio técnico
 

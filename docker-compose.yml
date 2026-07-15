@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  test-web:
+    build: .
+    container_name: cypress-web
+    command: ['run', 'test:web']
+    environment:
+      - CYPRESS_USER_EMAIL=${CYPRESS_USER_EMAIL:-teste2021@teste.com.br}
+      - CYPRESS_USER_PASSWORD=${CYPRESS_USER_PASSWORD:-teste}
+    volumes:
+      - ./cypress/reports:/app/cypress/reports
+    networks:
+      - test-network
+
+  test-api:
+    build: .
+    container_name: cypress-api
+    command: ['run', 'test:api']
+    volumes:
+      - ./cypress/reports:/app/cypress/reports
+    networks:
+      - test-network
+
+  test-smoke:
+    build: .
+    container_name: cypress-smoke
+    command: ['run', 'test:smoke']
+    environment:
+      - CYPRESS_USER_EMAIL=${CYPRESS_USER_EMAIL:-teste2021@teste.com.br}
+      - CYPRESS_USER_PASSWORD=${CYPRESS_USER_PASSWORD:-teste}
+    volumes:
+      - ./cypress/reports:/app/cypress/reports
+    networks:
+      - test-network
+
+  test-all:
+    build: .
+    container_name: cypress-all
+    command: ['test']
+    environment:
+      - CYPRESS_USER_EMAIL=${CYPRESS_USER_EMAIL:-teste2021@teste.com.br}
+      - CYPRESS_USER_PASSWORD=${CYPRESS_USER_PASSWORD:-teste}
+    volumes:
+      - ./cypress/reports:/app/cypress/reports
+    networks:
+      - test-network
+
+networks:
+  test-network:
+    driver: bridge

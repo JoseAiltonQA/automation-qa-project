@@ -15,6 +15,7 @@ module.exports = defineConfig({
     viewportWidth: 1440,
     viewportHeight: 900,
     defaultCommandTimeout: 10000,
+    pageLoadTimeout: 30000,
     requestTimeout: 15000,
     responseTimeout: 15000,
     video: true,

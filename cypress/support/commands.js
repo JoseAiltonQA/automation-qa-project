@@ -1,9 +1,23 @@
-// ***********************************************************
 // Custom Commands
-// ***********************************************************
+// Princípio: Interface Segregation (comandos específicos e coesos)
+// Princípio: Single Responsibility (cada comando faz uma coisa)
 
 /**
- * Comando para realizar login na aplicação
+ * Realiza login na aplicação usando credenciais do ambiente.
+ * Usa variáveis de Cypress.env() para evitar hardcoded secrets.
+ */
+Cypress.Commands.add('loginWithEnv', () => {
+  const email = Cypress.env('USER_EMAIL');
+  const password = Cypress.env('USER_PASSWORD');
+
+  cy.visit('/login');
+  cy.get('[data-qa="login-email"]').clear().type(email);
+  cy.get('[data-qa="login-password"]').clear().type(password);
+  cy.get('[data-qa="login-button"]').click();
+});
+
+/**
+ * Realiza login com credenciais específicas (cenários negativos).
  * @param {string} email - Email do usuário
  * @param {string} password - Senha do usuário
  */
@@ -15,17 +29,8 @@ Cypress.Commands.add('login', (email, password) => {
 });
 
 /**
- * Comando para buscar produto
- * @param {string} searchTerm - Termo de busca
- */
-Cypress.Commands.add('searchProduct', (searchTerm) => {
-  cy.get('#search_product').clear().type(searchTerm);
-  cy.get('#submit_search').click();
-});
-
-/**
- * Comando para adicionar produto ao carrinho pelo index
- * @param {number} index - Index do produto na lista (0-based)
+ * Adiciona produto ao carrinho por índice na lista.
+ * @param {number} index - Índice do produto (0-based)
  */
 Cypress.Commands.add('addProductToCartByIndex', (index = 0) => {
   cy.get('.features_items .product-image-wrapper')
@@ -38,16 +43,18 @@ Cypress.Commands.add('addProductToCartByIndex', (index = 0) => {
 });
 
 /**
- * Comando para realizar requisição API com validação básica
- * @param {string} method - Método HTTP
- * @param {string} url - URL da API
- * @param {object} options - Opções adicionais
+ * Realiza requisição API com configuração padrão.
+ * @param {string} method - Método HTTP (GET, POST, PUT, DELETE)
+ * @param {string} url - URL completa da API
+ * @param {object} options - Opções adicionais do cy.request
+ * @returns {Cypress.Chainable}
  */
 Cypress.Commands.add('apiRequest', (method, url, options = {}) => {
   return cy.request({
     method,
     url,
     failOnStatusCode: false,
+    timeout: 15000,
     ...options,
   });
 });

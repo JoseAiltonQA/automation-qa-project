@@ -16,8 +16,8 @@ Funcionalidade: Busca de produtos
     E todos os resultados exibem preço do produto
     E todos os resultados exibem imagem do produto
 
-  @smoke
-  Cenário: Busca por produto existente com nome parcial
+  @smoke @bug
+  Cenário: Busca por produto existente com nome parcial retorna itens fora do critério
     Quando o usuário busca por "Top"
     Então a lista de produtos exibe resultados contendo "Top"
     E a quantidade de resultados é maior que 0
@@ -38,8 +38,8 @@ Funcionalidade: Busca de produtos
     Quando o usuário busca por "@#$%&*!"
     Então a lista de produtos não exibe resultados
 
-  @regression @edge-case
-  Cenário: Busca com espaços em branco
+  @regression @edge-case @bug
+  Cenário: Busca com espaços em branco retorna todos os produtos ao invés de nenhum
     Quando o usuário busca por "   "
     Então a lista de produtos não exibe resultados
 

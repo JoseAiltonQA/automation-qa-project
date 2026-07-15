@@ -7,6 +7,14 @@ Given('que o usuário acessa a página de login', () => {
 });
 
 // Ações
+When('o usuário informa email e senha válidos', () => {
+  const email = Cypress.env('USER_EMAIL');
+  const password = Cypress.env('USER_PASSWORD');
+  LoginPage.fillEmail(email);
+  LoginPage.fillPassword(password);
+  LoginPage.clickLogin();
+});
+
 When('o usuário informa o email {string}', (email) => {
   LoginPage.fillEmail(email);
 });
@@ -32,10 +40,6 @@ When('deixa o campo senha vazio', () => {
   LoginPage.passwordInput.clear();
 });
 
-When('o usuário clica em {string}', (linkText) => {
-  cy.get('a').contains(linkText).click();
-});
-
 // Validações
 Then('o sistema exibe a mensagem {string}', (message) => {
   cy.get('body').should('contain', message);
@@ -55,7 +59,9 @@ Then('o sistema exibe validação de campo obrigatório', () => {
 
 Then('o sistema exibe validação de formato de email', () => {
   LoginPage.emailInput.then(($el) => {
-    expect($el[0].validity.typeMismatch || $el[0].validity.valueMissing).to.be.true;
+    const validity = $el[0].validity;
+    const isInvalid = !validity.valid;
+    expect(isInvalid).to.be.true;
   });
 });
 
