@@ -1,0 +1,15 @@
+{
+  "trello": {
+    "actionId": "592f11060f95a3d3d46a987a",
+    "expectedListName": "Professional",
+    "expectedType": "updateCard",
+    "expectedBoardName": "Life Goals",
+    "expectedCardName": "Increase revenue by 10%",
+    "expectedListId": "54a17e9db559f0356ce022e4"
+  },
+  "advantageShopping": {
+    "searchEndpoint": "https://www.advantageonlineshopping.com/catalog/api/v1/products/search",
+    "validTerms": ["Laptop", "Speaker", "Mouse"],
+    "invalidTerms": ["XYZProdutoInexistente999"]
+  }
+}

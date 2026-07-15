@@ -1,0 +1,20 @@
+{
+  "searchTerms": {
+    "valid": ["Blue Top", "Men Tshirt", "Top"],
+    "partial": ["Top", "Shirt"],
+    "invalid": ["ProdutoQueNaoExiste12345"],
+    "special": ["@#$%&*!", "'; DROP TABLE products;--", "<script>alert('xss')</script>"],
+    "empty": ["", "   "],
+    "unicode": ["Camisão", "👕"]
+  },
+  "products": {
+    "blueTop": {
+      "name": "Blue Top",
+      "price": "Rs. 500"
+    },
+    "menTshirt": {
+      "name": "Men Tshirt",
+      "price": "Rs. 400"
+    }
+  }
+}

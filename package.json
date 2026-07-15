@@ -1,0 +1,40 @@
+{
+  "name": "automation-qa-f1rst",
+  "version": "1.0.0",
+  "description": "Projeto de automação de testes - Cypress + Cucumber (BDD) - Web e API",
+  "author": "Jose Junior",
+  "license": "MIT",
+  "scripts": {
+    "test": "cypress run",
+    "test:web": "cypress run --spec 'cypress/e2e/features/web/**/*.feature'",
+    "test:api": "cypress run --spec 'cypress/e2e/features/api/**/*.feature'",
+    "test:smoke": "cypress run --env TAGS='@smoke'",
+    "test:regression": "cypress run --env TAGS='@regression'",
+    "test:critical": "cypress run --env TAGS='@critical'",
+    "test:open": "cypress open",
+    "test:headed": "cypress run --headed",
+    "lint": "eslint cypress/**/*.js",
+    "report:generate": "node cypress/support/reporters/generate-report.js"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^20.1.2",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.3",
+    "cypress": "^13.15.0",
+    "cypress-mochawesome-reporter": "^3.8.2",
+    "eslint": "^8.57.0",
+    "multiple-cucumber-html-reporter": "^3.7.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": [
+      "cypress/e2e/step_definitions/**/*.js"
+    ],
+    "messages": {
+      "enabled": true,
+      "output": "cypress/reports/cucumber-messages.ndjson"
+    },
+    "json": {
+      "enabled": true,
+      "output": "cypress/reports/cucumber-report.json"
+    }
+  }
+}

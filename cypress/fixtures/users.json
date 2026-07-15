@@ -1,0 +1,15 @@
+{
+  "validUser": {
+    "email": "teste2021@teste.com.br",
+    "password": "teste",
+    "name": "Teste"
+  },
+  "invalidUser": {
+    "email": "email_invalido@inexistente.com",
+    "password": "senha_errada_123"
+  },
+  "specialCharsUser": {
+    "email": "t€$t@#!.com",
+    "password": "teste"
+  }
+}
